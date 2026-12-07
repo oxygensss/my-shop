@@ -19,7 +19,9 @@
 	<link rel="stylesheet" href="css/style.css">
 	</head>
 	<body>
+		<div class="wrapper">
 		<header class="header">
+		<div class="header__container container">
 			<a href="#" class="header__logo logo">MyShop</a>
 			<nav class="header__menu menu">
 				<ul class="menu__list">
@@ -34,24 +36,38 @@
 					</li>
 				</ul>
 			</nav>
-			<a href="" class="button button_small">Войти</a>
+			<a href="#" class="button button_small">Войти</a>
+		</div>
 		</header>
-
-		<div class="products">
-			<div class="products__card card">
+		<main class="page">
+			<section class="products">
+			<div class="products__container container">
+		<article class="products__card card">
 				<img class="card__image" src="img/stvoly.jpg" alt="Товар">
 				<span class="card__badge badge">Хит продаж</span>
 				<h3 class="card__title">Название товара</h3>
 				<p class="card__text">Краткое описание товара в две строчки.  еще пару предложений</p>
 				<a href="#" class="button button_red">Купить</a>
-			</div>
-			<div class="products__card card">
-				<img class="card__image" src="img/product.jpg" alt="Товар">
+		</article>
+			<article class="products__card card">
+				<img class="card__image" src="img/Картинка.jpg" alt="Товар">
 				<span class="card__badge badge badge_orange">Новинка</span>
 				<h3 class="card__title">Название товара</h3>
 				<p class="card__text">Краткое описание товара в две строчки</p>
 				<a href="#" class="button">Купить</a>
-			</div>
+		</article>
+				</div>
+		</section>
+	</main>
+	<footer class="footer">
+		<div class="footer__container container">
+		<div class="footer__copy">@ 2026. Все права защищены.</div>
+		<div class="footer__contacts">
+			<a href="tel:+79000000000" class="footer__link">+7 (900) 000-00-00</a>
+			<a href="mailto:info@myshop.ru" class="footer__link">info@myshop.ru</a>
 		</div>
+		</div>
+	</footer>
+</div>
 	</body>
 	</html>
