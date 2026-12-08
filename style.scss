@@ -1,0 +1,329 @@
+/*Шрифты*/
+@font-face {
+	font-family: 'Roboto Condensed';
+	src: url('../fonts/RobotoCondensed-Regular.woff2') format('woff2'),
+		url('../fonts/RobotoCondensed-Regular.woff') format('woff');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+/*Шрифты*/
+@font-face {
+	font-family: 'Roboto Condensed';
+	src: url('../fonts/RobotoCondensed-Bold.woff2') format('woff2'),
+		url('../fonts/RobotoCondensed-Bold.woff') format('woff');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+/*Обнуление*/
+*{padding: 0;margin: 0;border: 0;}
+*,*:before,*:after{-moz-box-sizing: border-box;-webkit-box-sizing: border-box;box-sizing: border-box;}
+:focus,:active{outline: none;}
+a:focus,a:active{outline: none;}
+nav,footer,header,aside{display: block;}
+html,body{height:100%;width:100%;font-family: 'Roboto Condensed', sans-serif;font-size:100%;line-height:1;font-size:14px;-ms-text-size-adjust:100%;-moz-text-size-adjust:100%;-webkit-text-size-adjust:100%;}
+input,button,textarea{font-family:inherit;}
+input::-ms-clear{display: none;}
+button{cursor: pointer;}
+button::-moz-focus-inner{padding:0;border:0;}
+a,a:visited{text-decoration: none;}
+a:hover{text-decoration: none;}
+ul li{list-style: none;}
+img{vertical-align: top;}
+h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight: inherit;}
+/*--------------------*/
+body {
+	&._lock {
+		overflow: hidden;
+	}
+}
+
+.wrapper {
+	min-height: 100%;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+}
+.page {
+	flex: 1 1 auto;
+}
+.container{
+	max-width: 1230px;
+	margin: 0 auto;
+	padding: 0 15px;
+}
+
+.header {
+	position: relative;
+	z-index: 50;
+	padding: 15px 0;
+	background-color: #f4f4f4;
+	border-bottom: 1px solid #ddd;
+	&__container{
+		display: flex;
+		align-items: center;
+		min-height: 40px;
+	}
+	&__logo {
+		position: relative;
+		z-index: 5;
+		margin: 0px 40px 0px 0px;
+		@media (max-width: 650px) {
+				margin: 0px auto 0px 0px;
+		}
+	}
+	&__menu {
+		margin: 0px auto 0px 0px;
+		padding-top: 3px;
+		@media (max-width: 650px) {
+			padding-top: 0;
+			margin: 0;
+			order: 3;
+		}
+	}
+	&__button {
+		position: relative;
+		z-index: 5;
+		@media (max-width: 650px) {
+		margin: 0px 15px 0px 0px;
+		order: 2;
+		}
+	}
+
+}
+.logo {
+	font-size: 24px;
+	font-weight: 700;
+	color: #222;
+	text-decoration: none;
+}
+
+.menu {
+
+	&__icon {
+		display: none;
+		@media (max-width: 650px) {
+			display: block;
+			position: relative;
+			width: 30px;
+			height: 18px;
+			background: transparent;
+			cursor: pointer;
+			z-index: 5;
+			span,
+			&::before,
+			&::after {
+				content: "";
+				position: absolute;
+				left: 0;
+				height: 2px;
+				width: 100%;
+				background-color: #222;
+				transition: all 0.3s ease 0s;
+			}
+			&::before {
+				top: 0;
+			}
+			&::after{
+				bottom: 0;
+			}
+			span {
+				top: 50%;
+				transform: scale(1) translate(0px, -50%);
+			}
+			&._active {
+				span {
+					transform: scale(0) translate(0px, -50%);
+				}
+				&::before {
+					top: 50%;
+					transform: rotate(-45deg) translate(0px, -50%);
+				}
+				&::after {
+					bottom: 50%;
+					transform: rotate(45deg) translate(0px, 50%);
+				}
+			}
+		}
+	}
+
+	&__body {
+		@media (max-width: 650px) {
+			position: fixed;
+			top: 0;
+			left: -100%;
+			width: 100%;
+			height: 100%;
+			background-color: rgba(244, 244, 244, 0.98);
+			padding: 90px 15px 30px 15px;
+			transition: left 0.3s ease 0s;
+			overflow: auto;
+			z-index: 2;
+
+			&::before {
+				content: "";
+				position: fixed;
+				width: 100%;
+				top: 0;
+				left: 0;
+				height: 70px;
+				background-color: #f4f4f4;
+				border-bottom: 1px solid #ddd;
+				z-index: 3;
+			}
+			&._active{
+				left: 0;
+			}
+		}
+	}
+	&__list {
+		display: flex;
+		list-style: none;
+		@media (max-width: 650px){
+				flex-direction: column;
+				align-items: center;
+				gap: 25px;
+		}
+	}
+
+	&__item {
+		margin: 0px 20px 0px 0px;
+		@media (max-width: 650px){
+				margin: 0;
+		}
+		}
+
+	&__link {
+		color: #333;
+		text-decoration: none;
+
+		&_active {
+			color: #28a745;
+			font-weight: 700;
+		}
+		@media (max-width: 650px) {
+			font-size: 24px;
+		}
+	}
+}
+
+.products {
+	padding: 30px;
+	@media (max-width: 650px) {
+			padding: 15px;
+	}
+	&__container {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+		gap: 30px;
+		@media (max-width: 650px){
+				gap: 20px;
+			}
+		}
+	&__card {
+		max-width: none;
+	}
+}
+
+.card {
+	max-width: 300px;
+	padding: 20px;
+	border: 1px solid #ccc;
+	border-radius: 8px;
+
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	@media (max-width: 650px) {
+			max-width: none;
+			width: 100%;
+			padding: 15px;
+	}
+	&__image {
+		display: block;
+		width: 100%;
+		max-height: 220px;
+		object-fit: cover;
+		margin:0px 0px 15px 0px;
+}
+	&__title {
+		font-size: 20px;
+		font-weight: 700;
+		margin: 0px 0px 10px 0px;
+	}
+	&__text {
+		font-size: 14px;
+		line-height: 1.4;
+		margin: 0px 0px 20px 0px;
+		flex: 1 1 auto;
+	}
+	&__badge {
+			display: inline-block;
+			margin: 0 0 10px 0;
+		}
+}
+
+.button {
+		display: inline-block;
+		padding: 10px 25px;
+		color: #fff;
+		background-color: #28a745;
+		border-radius: 5px;
+		text-decoration: none;
+	&_red {
+			background-color: #dc3545;
+		}
+		&_small {
+			padding: 6px 15px;
+			font-size: 14px;
+		}
+	}
+
+.badge {
+		padding: 4px 10px;
+		font-size: 12px;
+		color: #fff;
+		background-color: #28a745;
+		border-radius: 4px;
+
+	&_orange {
+			background-color: #fd7e14;
+		}
+	}
+
+.footer {
+	padding: 20px 0;
+	background-color: #f4f4f4;
+	border-top: 1px solid #ddd;
+	color: #555;
+	font-size: 14px;
+
+	&__container {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 15px;
+		@media (max-width: 650px) {
+			flex-direction: column;
+			text-align: center;
+		}
+		}
+
+	&__contacts {
+		display: flex;
+		gap: 20px;
+		@media (max-width: 650px){
+				flex-direction: column;
+				gap: 8px;
+	}
+		}
+	&__link {
+		color: #333;
+		text-decoration: none;
+
+		&:hover {
+			text-decoration: underline;
+		}
+	}
+}
