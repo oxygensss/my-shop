@@ -20,7 +20,7 @@
 	</head>
 	<body>
 		<div class="wrapper">
-		<header class="header">
+		<header id="header" class="header">
 		<div class="header__container container">
 			<a href="#" class="header__logo logo">MyShop</a>
 			<nav class="header__menu menu">
@@ -41,7 +41,7 @@
 				</ul>
 			</div>
 			</nav>
-			<a href="#" class="button button_small">Войти</a>
+			<a href="#popup-login" class="header__button button button_small popup-link">Войти</a>
 		</div>
 		</header>
 
@@ -55,14 +55,14 @@
 				<span class="card__badge badge">Хит продаж</span>
 				<h3 class="card__title">Название товара</h3>
 				<p class="card__text">Краткое описание товара в две строчки.  еще пару предложений</p>
-				<a href="#" class="button button_red">Купить</a>
+				<a href="#popup-order" class="card__button button button_red popup-link">Купить</a>
 		</article>
 			<article class="products__card card">
 				<img class="card__image" src="img/Картинка.jpg" alt="Товар">
 				<span class="card__badge badge badge_orange">Новинка</span>
 				<h3 class="card__title">Название товара</h3>
 				<p class="card__text">Краткое описание товара в две строчки</p>
-				<a href="#" class="button">Купить</a>
+				<a href="#popup-order" class="card__button button popup-link">Купить</a>
 		</article>
 				</div>
 		</section>
@@ -77,6 +77,28 @@
 		</div>
 	</footer>
 </div>
+	<div id="popup-login" class="popup">
+		<div class="popup__body">
+			<div class="popup__content">
+				<a href="#header" class="popup__close close-popup">X</a>
+				<div class="popup__title">Вход в личный кабинет</div>
+				<div class="popup__text">
+					Здесь позже появится форма ввода логина и пароля. А пока можно перейти к <a href="#popup-order" class="popup-link">оформлению заказа</a> прямо из этого окна!
+				</div>
+			</div>
+		</div>
+	</div>
+		<div id="popup-order" class="popup">
+			<div class="popup__body">
+				<div class="popup__content">
+					<a href="#header" class="popup__close close-popup">X</a>
+					<div class="popup__title">Оформление заказа</div>
+					<div class="popup__text">
+						Товар выбран! Оставьте свои контакты, и менеджер свяжется с вами для подтверждения доставки.
+					</div>
+				</div>
+			</div>
+		</div>
 	<script src="js/script.js"></script>
 	</body>
 	</html>
