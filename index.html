@@ -67,6 +67,7 @@
 				</div>
 		</section>
 	</main>
+
 	<footer class="footer">
 		<div class="footer__container container">
 		<div class="footer__copy">@ 2026. Все права защищены.</div>
@@ -77,25 +78,65 @@
 		</div>
 	</footer>
 </div>
+
 	<div id="popup-login" class="popup">
 		<div class="popup__body">
 			<div class="popup__content">
 				<a href="#header" class="popup__close close-popup">X</a>
 				<div class="popup__title">Вход в личный кабинет</div>
-				<div class="popup__text">
-					Здесь позже появится форма ввода логина и пароля. А пока можно перейти к <a href="#popup-order" class="popup-link">оформлению заказа</a> прямо из этого окна!
-				</div>
+				<form action="#" class="form" id="form-login" novalidate>
+					<div class="form__item">
+						<label for="loginEmail" class="form__label">E-mail*</label>
+						<input id="loginEmail" type="email" name="email" class="form__input _req _email" placeholder="example@mail.ru">
+						<span class="form__error">Введите корректный E-mail</span>
+					</div>
+					<div class="form__item">
+						<label for="loginPass" class="form__label">Пароль*</label>
+						<input id="loginPass" type="password" name="password" class="form__input _req" placeholder="Введите пароль">
+						<span class="form__error">Обязательное поле</span>
+					</div>
+					<div class="form__item">
+						<div class="checkbox">
+							<input id="loginRemember" type="checkbox" name="remember" class="checkbox__input" checked>
+							<label for="loginRemember" class="checkbox__label"><span>Запомнить меня</span></label>
+						</div>
+					</div>
+					<button type="submit" class="form__button button">Войти</button>
+				</form>
 			</div>
 		</div>
 	</div>
+
 		<div id="popup-order" class="popup">
 			<div class="popup__body">
 				<div class="popup__content">
 					<a href="#header" class="popup__close close-popup">X</a>
 					<div class="popup__title">Оформление заказа</div>
-					<div class="popup__text">
+					<div class="popup__text" style="margin-bottom: 15px;">
 						Товар выбран! Оставьте свои контакты, и менеджер свяжется с вами для подтверждения доставки.
 					</div>
+					<form action="#" class="form" id="form-order" novalidate>
+						<div class="form__item">
+							<label for="orderName" class="form__label">Ваше имя</label>
+							<input id="orderName" type="text" name="name" class="form__input _req" placeholder="Иван">
+							<span class="form__error">Пожалуйста, укажите имя</span>
+						</div>
+						<div class="form__item">
+							<label for="orderPhone" class="form__label">Телефон</label>
+							<input id="orderPhone" type="tel" name="phone" class="form__input _req _phone" placeholder="+7 (900) 000-00-00">
+							<span class="form__error">Введите корректный номер телефона</span>
+						</div>
+						<div class="form__item">
+							<label for="orderComment" class="form__label">Комментарий к заказу</label>
+							<textarea name="comment" id="orderComment" class="form__input" placeholder="Адрес доставки или пожелания"></textarea>
+						</div>
+						<div class="form__item">
+							<div class="checkbox _req">
+								<input id="orderAgreement" type="checkbox" name="agreement" class="checkbox__input _req" checked>
+								<label for=""></label>
+							</div>
+						</div>
+					</form>
 				</div>
 			</div>
 		</div>
