@@ -216,3 +216,32 @@ function phoneTest(input) {
 			const digits = input.value.replace(/\D/g, '');
 		return digits.length < 10 || digits.length > 15;
 }
+
+//Инициализация главного слайдера Swiper
+const mainSlider = document.querySelector('.main-slider__body');
+
+if (mainSlider) {
+	new Swiper(mainSlider, {
+				loop: true,
+				speed: 600,
+				spaceBetween: 30,
+				autoHeight: true,
+				keyboard: {
+					enabled: true,
+					onlyInViewport: true,
+				},
+				autoplay: {
+					delay:4000,
+					disableOnInteraction: false,
+					pauseOnMouseEnter: true,
+				},
+				pagination: {
+					el: '.main-slider__pagination',
+					clickable: true,
+				},
+				navigation: {
+					nextEl: '.main-slider__arrow_next',
+					prevEl: '.main-slider__arrow_prev'
+				},
+	});
+}

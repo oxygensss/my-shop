@@ -295,6 +295,121 @@ body._lock {
   }
 }
 
+.main-slider {
+  padding: 30px 0 0 0;
+}
+@media (max-width: 650px) {
+  .main-slider {
+    padding: 15px 0 0 0;
+  }
+}
+.main-slider__body {
+  position: relative;
+  border-radius: 8px;
+  background-color: #f4f4f4;
+  border: 1px solid #ddd;
+}
+.main-slider__slide {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  gap: 30px;
+  padding: 40px 70px;
+  min-height: 320px;
+}
+@media (max-width: 650px) {
+  .main-slider__slide {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: reverse;
+        -ms-flex-direction: column-reverse;
+            flex-direction: column-reverse;
+    padding: 20px 15px 45px 15px;
+    gap: 15px;
+    text-align: center;
+  }
+}
+.main-slider__content {
+  -webkit-box-flex: 1;
+      -ms-flex: 1 1 55%;
+          flex: 1 1 55%;
+}
+.main-slider__badge {
+  display: inline-block;
+  margin: 0 0 12px 0;
+}
+.main-slider__title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #222;
+  line-height: 1.2;
+  margin: 0 0 12px 0;
+}
+@media (max-width: 650px) {
+  .main-slider__title {
+    font-size: 24px;
+  }
+}
+.main-slider__text {
+  font-size: 16px;
+  line-height: 1.4;
+  color: #555;
+  margin: 0 0 20px 0;
+}
+.main-slider__image {
+  -webkit-box-flex: 0;
+      -ms-flex: 0 1 40%;
+          flex: 0 1 40%;
+  max-width: 360px;
+  width: 100%;
+}
+.main-slider__image img {
+  width: 100%;
+  height: 220px;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border-radius: 8px;
+}
+.main-slider__arrow {
+  color: #28a745;
+  -webkit-transition: color 0.3s ease 0s;
+  transition: color 0.3s ease 0s;
+}
+.main-slider__arrow::after {
+  font-size: 24px;
+  font-weight: 700;
+}
+.main-slider__arrow:hover {
+  color: #218838;
+}
+@media (max-width: 650px) {
+  .main-slider__arrow {
+    display: none;
+  }
+}
+.main-slider__pagination {
+  bottom: 12px !important;
+}
+.main-slider__pagination .swiper-pagination-bullet {
+  width: 10px;
+  height: 10px;
+  background-color: #999;
+  opacity: 0.6;
+  -webkit-transition: all 0.3s ease 0s;
+  transition: all 0.3s ease 0s;
+}
+.main-slider__pagination .swiper-pagination-bullet-active {
+  background-color: #28a745;
+  opacity: 1;
+  width: 24px;
+  border-radius: 5px;
+}
+
 .products {
   padding: 30px;
 }

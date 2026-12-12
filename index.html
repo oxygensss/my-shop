@@ -16,6 +16,9 @@
 	<meta property="og:image" content="https://oxygensss.github.io/my-shop/img/stvoly.jpg">
 	<meta property="og:url" content="https://oxygensss.github.io/my-shop/">
 	<meta property="og:type" content="website">
+	<!-- Стили Swiper -->
+	<link rel="stylesheet" href="css/swiper-bundle.min.css">
+	<!-- Ваши скомпилированные стили -->
 	<link rel="stylesheet" href="css/style.css">
 	</head>
 	<body>
@@ -48,6 +51,44 @@
 
 
 		<main class="page">
+			<!-- НОВЫЙ БЛОК: Слайдер Swiper -->
+			<section class="main-slider">
+				<div class="main-slider__container container">
+					<div class="main-slider__body swiper">
+						<div class="main-slider__wrapper swiper-wrapper">
+							<!-- Слайд 1 -->
+							<div class="main-slider__slide swiper-slide">
+								<div class="main-slider__content">
+									<span class="main-slider__badge badge">Акция недели</span>
+									<h2 class="main-slider__title">Скидки 20% на весь каталог</h2>
+									<p class="main-slider__text">Оформите заказ прямо сейчас и получите бесплатную доставку по городу.</p>
+									<a href="#popup-order" class="main-slider__button button popup-link">Заказать со скидкой</a>
+								</div>
+								<div class="main-slider__image">
+									<img src="img/stvoly.jpg" alt="Акция недели">
+								</div>
+							</div>
+							<!-- Слайд 2 -->
+							<div class="main-slider__slide swiper-slide">
+										<div class="main-slider__content">
+											<span class="main-slider__badge badge badge_orange">Новое поступление</span>
+											<h2 class="main-slider__title">Весенняя коллекция 2026</h2>
+											<p class="main-slider__text">Обновлённый ассортимент с гарантией качества от производителя.</p>
+											<a href="#popup-order" class="main-slider__button button popup-link">Оформить предзаказ</a>
+										</div>
+										<div class="main-slider__image">
+												<img src="img/Картинка.jpg" alt="Новое поступление">
+									</div>
+							</div>
+						</div>
+						<!-- Пагинация и стрелки -->
+						<div class="main-slider__pagination swiper-pagination"></div>
+						<div class="main-slider__arrow main-slider__arrow_prev swiper-button-prev"></div>
+						<div class="main-slider__arrow main-slider__arrow_next swiper-button-next"></div>
+					</div>
+				</div>
+			</section>
+
 			<section class="products">
 			<div class="products__container container">
 		<article class="products__card card">
@@ -133,13 +174,22 @@
 						<div class="form__item">
 							<div class="checkbox _req">
 								<input id="orderAgreement" type="checkbox" name="agreement" class="checkbox__input _req" checked>
-								<label for=""></label>
+								<label for="orderAgreement" class="checkbox__label"><span>Я согласен на обработку персональных данных</span></label>
 							</div>
+							<div class="form__item">
+								<div class="checkbox _req">
+									<input type="checkbox" name="agreement" class="checkbox__input _req" checked>
+									<label for="orderAgreement" class="checkbox__label"><span>Я согласен на обработку персональных данных</span></label>
+								</div>
+							</div>
+							<button class="submit" class="form__button button">Отправить заказ</button>
 						</div>
 					</form>
 				</div>
 			</div>
 		</div>
+	<!-- Скрипт Swiper -->
+	<script src="js/swiper-bundle.min.js"></script>
 	<script src="js/script.js"></script>
 	</body>
 	</html>
