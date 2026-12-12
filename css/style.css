@@ -529,3 +529,119 @@ body._lock {
   color: #28a745;
   text-decoration: underline;
 }
+
+.form__item {
+  margin: 0px 0px 18px 0px;
+  position: relative;
+}
+.form__label {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+}
+.form__input {
+  width: 100%;
+  height: 44px;
+  padding: 0px 15px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  color: #222;
+  background-color: #fff;
+  -webkit-transition: all 0.3 ease 0s;
+  transition: all 0.3 ease 0s;
+}
+.form__input:focus {
+  border-color: #28a745;
+  -webkit-box-shadow: 0 0 8px rgba(40, 167, 69, 0.25);
+          box-shadow: 0 0 8px rgba(40, 167, 69, 0.25);
+}
+.form__input._error {
+  border-color: #dc3545;
+  -webkit-box-shadow: 0 0 8px rgba(220, 53, 69, 0.3);
+          box-shadow: 0 0 8px rgba(220, 53, 69, 0.3);
+}
+.form__input._error + .form__error {
+  display: block;
+}
+.form textarea.form__input {
+  min-height: 90px;
+  resize: vertical;
+  padding: 12px 15px;
+  line-height: 1.4;
+}
+.form__error {
+  display: none;
+  color: #dc3545;
+  font-size: 13px;
+  margin-top: 5px;
+}
+.form__button {
+  width: 100%;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 12px 25px;
+  -webkit-transition: background-color 0.3 ease 0s;
+  transition: background-color 0.3 ease 0s;
+}
+.form__button:hover {
+  background-color: #218838;
+}
+
+.checkbox._error .checkbox__label::before {
+  border-color: #dc3545;
+  -webkit-box-shadow: 0 0 8px rgba(220, 53, 69, 0.4);
+          box-shadow: 0 0 8px rgba(220, 53, 69, 0.4);
+}
+.checkbox__input {
+  display: none;
+}
+.checkbox__input:checked + .checkbox__label::after {
+  -webkit-transform: scale(1);
+          transform: scale(1);
+}
+.checkbox__label {
+  font-size: 14px;
+  line-height: 1.4;
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  position: relative;
+  cursor: pointer;
+  color: #333;
+}
+.checkbox__label::before {
+  content: "";
+  -ms-flex-item-align: start;
+      align-self: flex-start;
+  -webkit-box-flex: 0;
+      -ms-flex: 0 0 20px;
+          flex: 0 0 20px;
+  height: 20px;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin: 0px 10px 0px 0px;
+  -webkit-transition: all 0.3 ease 0s;
+  transition: all 0.3 ease 0s;
+}
+.checkbox__label::after {
+  content: "";
+  -webkit-transition: -webkit-transform 0.2s ease 0s;
+  transition: -webkit-transform 0.2s ease 0s;
+  transition: transform 0.2s ease 0s;
+  transition: transform 0.2s ease 0s, -webkit-transform 0.2s ease 0s;
+  width: 12px;
+  height: 12px;
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  background-color: #28a745;
+  border-radius: 2px;
+  -webkit-transform: scale(0);
+          transform: scale(0);
+}
