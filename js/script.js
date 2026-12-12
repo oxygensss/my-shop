@@ -125,3 +125,94 @@ document.addEventListener('keydown', function(e) {
 		}
 	}
 });
+
+// Валидация форм
+const forms = document.querySelectorAll('.form');
+
+if (forms.length > 0) {
+	forms.forEach(form => {
+		form.addEventListener('submit', formSend);
+
+		const inputs = form.querySelectorAll('._req');
+		inputs.forEach(input => {
+			input.addEventListener('input', function (){
+				formRemoveError(input);
+				})
+				if (input.getAttribute("type") === "checkbox") {
+					input.addEventListener('change', function () {
+						formRemoveError(input);
+					})
+				}
+		})
+	})
+}
+
+function formSend(e) {
+			e.preventDefault();
+			const currentForm = e.target;
+			let error = formValidate(currentForm);
+
+			if(error === 0) {
+				// Имитация успешной отправки (пока нет бэкенда / PHP)
+				alert('Форма успешно отправлена!')
+				currentForm.reset();
+
+				// Закрываем попап, если форма находилась внутри него
+				const parentPopup = currentForm.closest('.popup');
+				if (parentPopup) {
+							popupClose(parentPopup);
+				}
+			}
+}
+
+function formValidate(form) {
+			let error = 0;
+			let formReq = form.querySelectorAll('._req');
+
+			for (let index = 0; index < formReq.length; index++) {
+				const input = formReq[index];
+				formRemoveError(input);
+
+				if (input.classList.contains('_email')) {
+					if (emailTest(input)) {
+						formAddError(input);
+						error++;
+					}
+				} else if (input.classList.contains('_phone')) {
+					if (phoneTest(input)) {
+							formAddError(input);
+							error++;
+					}
+				} else if (input.getAttribute("type") === "checkbox" && input.checked === false) {
+					formAddError(input);
+					error++;
+				}else {
+						if(input.value.trim() === '') {
+							formAddError(input);
+							error++;
+						}
+				}
+			}
+			return error;
+}
+
+function formAddError(input) {
+			input.parentElement.classList.add('_error');
+			input.classList.add('_error');
+}
+
+function formRemoveError(input) {
+			input.parentElement.classList.remove('_error');
+			input.classList.remove('_error');
+}
+
+// Проверка E-mail регулярным выражением
+function emailTest(input) {
+	return !/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,8})+$/.test(input.value);
+}
+
+// Проверка телефона (должно быть от 10 до 15 цифр)
+function phoneTest(input) {
+			const digits = input.value.replace(/\D/g, '');
+		return digits.length < 10 || digits.length > 15;
+}
