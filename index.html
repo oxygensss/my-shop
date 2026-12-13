@@ -107,6 +107,38 @@
 		</article>
 				</div>
 		</section>
+					<!-- НОВЫЙ БЛОК: Спойлеры и аккордеон (FAQ) -->
+		<section class="faq">
+			<div class="faq__container container">
+				<h2 class="faq__title">Частые вопросы</h2>
+				<div data-spollers data-one-spoller class="faq__spollers spollers">
+					<div class="spollers__item">
+						<button tabindex="-1" type="button" data-spoller class="spollers__title">
+							Как оформить заказ на сайте?
+						</button>
+						<div class="spollers__body">
+							Выберите понравившийся товар в каталоге, нажмите кнопку «Купить» и заполните контактные данные во всплывающем окне. Менеджер свяжется с вами в течение 15 минут.
+						</div>
+					</div>
+					<div class="spollers__item">
+						<button tabindex="-1" type="button" data-spoller class="spollers__title">
+							Какие способы доставки доступны?
+						</button>
+						<div class="spollers__body">
+							Мы доставляем заказы курьером по городу (бесплатно при заказе по акции), а также отправляем транспортными компаниями по всей стране.
+						</div>
+					</div>
+						<div class="spollers__item">
+							<button tabindex="-1" type="button" data-spoller class="spollers__title">
+								Есть ли гарантия на товары?
+							</button>
+							<div class="spollers__body">
+								Да, на весь ассортимент действует официальная гарантия производителя сроком от 12 месяцев. Вернуть или обменять товар надлежащего качества можно в течение 14 дней.
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
 	</main>
 
 	<footer class="footer">
@@ -156,6 +188,7 @@
 					<div class="popup__text" style="margin-bottom: 15px;">
 						Товар выбран! Оставьте свои контакты, и менеджер свяжется с вами для подтверждения доставки.
 					</div>
+
 					<form action="#" class="form" id="form-order" novalidate>
 						<div class="form__item">
 							<label for="orderName" class="form__label">Ваше имя</label>
@@ -176,14 +209,8 @@
 								<input id="orderAgreement" type="checkbox" name="agreement" class="checkbox__input _req" checked>
 								<label for="orderAgreement" class="checkbox__label"><span>Я согласен на обработку персональных данных</span></label>
 							</div>
-							<div class="form__item">
-								<div class="checkbox _req">
-									<input type="checkbox" name="agreement" class="checkbox__input _req" checked>
-									<label for="orderAgreement" class="checkbox__label"><span>Я согласен на обработку персональных данных</span></label>
-								</div>
-							</div>
-							<button class="submit" class="form__button button">Отправить заказ</button>
 						</div>
+							<button type="submit" class="form__button button">Отправить заказ</button>
 					</form>
 				</div>
 			</div>
