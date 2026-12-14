@@ -89,8 +89,37 @@
 				</div>
 			</section>
 
-			<section class="products">
-			<div class="products__container container">
+			<section class="catalog">
+			<div class="catalog__container container">
+				<h2 class="catalog__title">Каталог товаров</h2>
+				<div data-tabs class="catalog__tabs tabs">
+					<nav data-tabs-titles class="tabs__navigation">
+						<button type="button" class="tabs__title _tab-active">Все товары</button>
+						<button type="button" class="tabs__title">Хиты продаж</button>
+						<button type="button" class="tabs__title">Новинки</button>
+					</nav>
+					<div data-tabs-body class="tabs__content">
+						<!-- Вкладка 1: Все товары -->
+						<div class="tabs__body">
+							<div class="products__grid">
+								<article class="products__card card">
+									<img class="card__image" src="img/stvoly.jpg" alt="Товар">
+									<span class="card__badge badge">Хит продаж</span>
+									<h3 class="card__title">Название товара</h3>
+									<p class="card__text">Краткое описание товара в две строчки. еще пару предложений</p>
+									<a href="#popup-order" class="card__button button button_red popup-link">Купить</a>
+								</article>
+								<article class="products__card card">
+									<img class="card__image" src="img/Картинка.jpg" alt="Товар">
+									<span class="card__badge badge badge_orange">Новинка</span>
+									<h3 class="card__title">Название товара</h3>
+									<p class="card__text">Краткое описание товара в две строчки</p>
+									<a href="#popup-order" class="card__button button popup-link">Купить</a>
+								</article>
+							</div>
+						</div>
+			<div class="tabs__body">
+				<div class="products__grid">
 		<article class="products__card card">
 				<img class="card__image" src="img/stvoly.jpg" alt="Товар">
 				<span class="card__badge badge">Хит продаж</span>
@@ -98,6 +127,10 @@
 				<p class="card__text">Краткое описание товара в две строчки.  еще пару предложений</p>
 				<a href="#popup-order" class="card__button button button_red popup-link">Купить</a>
 		</article>
+		</div>
+	</div>
+	<div class="tabs__body">
+		<div class="products__grid">
 			<article class="products__card card">
 				<img class="card__image" src="img/Картинка.jpg" alt="Товар">
 				<span class="card__badge badge badge_orange">Новинка</span>
@@ -105,8 +138,12 @@
 				<p class="card__text">Краткое описание товара в две строчки</p>
 				<a href="#popup-order" class="card__button button popup-link">Купить</a>
 		</article>
+					</div>
 				</div>
-		</section>
+			</div>
+		</div>
+	</div>
+</section>
 					<!-- НОВЫЙ БЛОК: Спойлеры и аккордеон (FAQ) -->
 		<section class="faq">
 			<div class="faq__container container">
