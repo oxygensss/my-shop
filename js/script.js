@@ -422,3 +422,132 @@ let _slideToggle = (target, duration = 500) => {
 		return _slideUp(target, duration);
 	}
 }
+// Табы (с поддержкой data-tabs="650" и data-tabs-hash)
+const tabs = document.querySelectorAll('[data-tabs]');
+let tabsActiveHash = [];
+
+if (tabs.length > 0) {
+	const hash = location.hash.replace('#', '');
+	if (hash.startsWith('tab-')) {
+		tabsActiveHash = hash.replace('tab-', '').split('-');
+	}
+	tabs.forEach((tabsBlock, index) => {
+		tabsBlock.classList.add('_tab-init');
+		tabsBlock.setAttribute('data-tabs-index', index);
+		tabsBlock.addEventListener('click', setTabsAction);
+		initTabs(tabsBlock);
+	});
+// Отслеживаем брейкпоинт для превращения в спойлеры
+	let mediaQueriesArray = [];
+	tabs.forEach(tabsBlock => {
+		const breakpoint = tabsBlock.dataset.tabs;
+		if (breakpoint) {
+			mediaQueriesArray.push({
+				value: breakpoint,
+				item: tabsBlock,
+				matchMedia: window.matchMedia(`(max-width: ${breakpoint}px)`)
+			});
+		}
+	});
+	mediaQueriesArray.forEach(mdItem => {
+		mdItem.matchMedia.addEventListener('change',() => {
+			setTitlePosition(mdItem.item, mdItem.matchMedia);
+		});
+		setTitlePosition(mdItem.item, mdItem.matchMedia);
+	})
+}
+function setTitlePosition(tabsBlock, matchMedia) {
+	const tabsTitles = tabsBlock.querySelectorAll('[data-tabs-title]');
+	const tabsContent = tabsBlock.querySelectorAll('[data-tabs-item]');
+	const tabsNavigation = tabsBlock.querySelector('[data-tabs-titles]');
+	if (matchMedia.matches) {
+		tabsBlock.classList.add('_tab-spoller');
+		tabsContent.forEach((tabsContentItem, index) => {
+			if (tabsTitles[index]) {
+				tabsContentItem.before(tabsTitles[index]);
+			}
+		});
+	} else {
+		tabsBlock.classList.remove('_tab-spoller');
+		tabsTitles.forEach(tabsTitle => {
+			tabsNavigation.append(tabsTitle);
+		});
+	}
+	setTabsStatus(tabsBlock);
+}
+
+function initTabs(tabsBlock) {
+	let tabsTitles = tabsBlock.querySelectorAll('[data-tabs-titles] > *');
+	let tabsContent = tabsBlock.querySelectorAll('[data-tabs-body] > *');
+	const tabsBlockIndex = tabsBlock.dataset.tabsIndex;
+	const tabsActiveHashBlock = tabsActiveHash[0] == tabsBlockIndex;
+
+	if (tabsActiveHashBlock) {
+		const tabsActiveTitle = tabsBlock.querySelector('[data-tabs-titles] > ._tab-active');
+		if (tabsActiveTitle) tabsActiveTitle.classList.remove('_tab-active');
+	}
+
+	if (tabsContent.length > 0) {
+		tabsContent.forEach((tabsContentItem, index) => {
+			if (tabsTitles[index]) {
+				tabsTitles[index].setAttribute('data-tabs-title', '');
+				tabsContentItem.setAttribute('data-tabs-item', '');
+
+				if (tabsActiveHashBlock && index == tabsActiveHash[1]) {
+					tabsTitles[index].classList.add('_tab-active');
+				}
+				tabsContentItem.hidden = !tabsTitles[index].classList.contains('_tab-active');
+			}
+		});
+	}
+}
+
+function setTabsStatus(tabsBlock) {
+	let tabsTitles = tabsBlock.querySelectorAll('[data-tabs-title]');
+	let tabsContent = tabsBlock.querySelectorAll('[data-tabs-item]');
+	const tabsBlockIndex = tabsBlock.dataset.tabsIndex;
+
+	function isTabsAnamate(tabsBlock) {
+		if (tabsBlock.hasAttribute('data-tabs-animate')) {
+			return tabsBlock.dataset.tabsAnimate > 0 ? Number(tabsBlock.dataset.tabsAnimate) : 500;
+		}
+	}
+	const tabsBlockAnimate = isTabsAnamate(tabsBlock);
+
+	if (tabsContent.length > 0) {
+		const isHash = tabsBlock.hasAttribute('data-tabs-hash');
+		tabsContent.forEach((tabsContentItem, index) => {
+			if (tabsTitles[index].classList.contains('_tab-active')) {
+				if (tabsBlockAnimate || tabsBlock.classList.contains('_tab-spoller')) {
+					_slideDown(tabsContentItem, tabsBlockAnimate || 400);
+				} else {
+					tabsContentItem.hidden = false;
+				}
+				if (isHash && !tabsContentItem.closest('.popup')) {
+					history.replaceState(null, null, `#tab-${tabsBlockIndex}-${index}`);
+				}
+			} else {
+				if (tabsBlockAnimate || tabsBlock.classList.contains ('_tab-spoller')) {
+					_slideUp(tabsContentItem, tabsBlockAnimate || 400);
+				} else {
+					tabsContentItem.hidden = true;
+				}
+			}
+		});
+	}
+}
+
+function setTabsAction(e) {
+	const el = e.target;
+	if (el.closest('[data-tabs-title]')) {
+		const tabTitle = el.closest('[data-tabs-title]');
+		const tabsBlock = tabsTitle.closest('[data-tabs]');
+		if (!tabsTitle.classList.contains('_tab-active') && !tabsBlock.querySelector('._slide')) {
+			let tabActiveTitle = tabsBlock.querySelectorAll('[data-tabs-title]._tab-active');
+			tabActiveTitle.forEach(item => item.classList.remove('_tab-active'));
+			tabTitle.classList.add('_tab-active');
+			setTabsStatus(tabsBlock);
+		}
+		e.preventDefault();
+	}
+}
