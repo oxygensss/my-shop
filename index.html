@@ -23,7 +23,7 @@
 	</head>
 	<body>
 		<div class="wrapper">
-		<header id="header" class="header">
+		<header id="header" class="header lock-padding">
 		<div class="header__container container">
 			<a href="#" class="header__logo logo">MyShop</a>
 			<nav class="header__menu menu">
@@ -33,18 +33,18 @@
 			<div class="menu__body">
 				<ul class="menu__list">
 					<li class="menu__item">
-						<a href="#" class="menu__link menu__link_active">Главная</a>
+						<a data-goto=".main-slider" href="#" class="menu__link menu__link_active">Главная</a>
 					</li>
 					<li class="menu__item">
-						<a href="#" class="menu__link">Каталог</a>
+						<a data-goto=".catalog" href="#" class="menu__link">Каталог</a>
 					</li>
 					<li class="menu__item">
-						<a href="#" class="menu__link">Доставка</a>
+						<a data-goto=".faq" href="#" class="menu__link">Доставка</a>
 					</li>
 				</ul>
 			</div>
 			</nav>
-			<a href="#popup-login" class="header__button button button_small popup-link">Войти</a>
+			<a href="#popup-login" data-da=".menu__body,650,last" class="header__button button button_small popup-link">Войти</a>
 		</div>
 		</header>
 
@@ -89,9 +89,9 @@
 				</div>
 			</section>
 
-			<section class="catalog">
+			<section id="catalog" class="catalog">
 			<div class="catalog__container container">
-				<h2 class="catalog__title">Каталог товаров</h2>
+				<h2 class="catalog__title title _anim-items _anim-no-hide">Каталог товаров</h2>
 				<div data-tabs="650" class="catalog__tabs tabs">
 					<nav data-tabs-titles class="tabs__navigation">
 						<button type="button" class="tabs__title _tab-active">Все товары</button>
@@ -99,84 +99,195 @@
 						<button type="button" class="tabs__title">Новинки</button>
 					</nav>
 					<div data-tabs-body class="tabs__content">
+
 						<!-- Вкладка 1: Все товары -->
 						<div class="tabs__body">
 							<div class="products__grid">
 								<article class="products__card card">
-									<img class="card__image" src="img/stvoly.jpg" alt="Товар">
+									<div class="card__image-wrap">
+									<img class="card__image" data-src="img/stvoly.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Товар">
+									</div>
 									<span class="card__badge badge">Хит продаж</span>
 									<h3 class="card__title">Название товара</h3>
+									<div class="rating rating_set card__rating">
+										<div class="rating__body">
+											<div class="rating__active"></div>
+											<div class="rating__items">
+												<input type="radio" class="rating__item" value="1" name="rating-1">
+												<input type="radio" class="rating__item" value="2" name="rating-1">
+												<input type="radio" class="rating__item" value="3" name="rating-1">
+												<input type="radio" class="rating__item" value="4" name="rating-1">
+												<input type="radio" class="rating__item" value="5" name="rating-1">
+											</div>
+										</div>
+										<div class="rating__value">4.8</div>
+									</div>
 									<p class="card__text">Краткое описание товара в две строчки. еще пару предложений</p>
 									<a href="#popup-order" class="card__button button button_red popup-link">Купить</a>
 								</article>
+
 								<article class="products__card card">
-									<img class="card__image" src="img/Картинка.jpg" alt="Товар">
+									<div class="card__image-wrap">
+									<img class="card__image" data-src="img/Картинка.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Товар">
+									</div>
 									<span class="card__badge badge badge_orange">Новинка</span>
 									<h3 class="card__title">Название товара</h3>
+									<div class="rating rating_set card__rating">
+										<div class="rating__body">
+											<div class="rating__active"></div>
+											<div class="rating__items">
+												<input type="radio" class="rating__item" value="1" name="rating-2">
+												<input type="radio" class="rating__item" value="2" name="rating-2">
+												<input type="radio" class="rating__item" value="3" name="rating-2">
+												<input type="radio" class="rating__item" value="4" name="rating-2">
+												<input type="radio" class="rating__item" value="5" name="rating-2">
+											</div>
+										</div>
+										<div class="rating__value">4.5</div>
+									</div>
 									<p class="card__text">Краткое описание товара в две строчки</p>
 									<a href="#popup-order" class="card__button button popup-link">Купить</a>
 								</article>
-							</div>
-						</div>
-			<div class="tabs__body">
-				<div class="products__grid">
+
 		<article class="products__card card">
-				<img class="card__image" src="img/stvoly.jpg" alt="Товар">
+			<div class="card__image-wrap">
+				<img class="card__image" data-src="img/stvoly.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Товар">
+				</div>
 				<span class="card__badge badge">Хит продаж</span>
 				<h3 class="card__title">Название товара</h3>
+				<div class="rating rating_set card__rating">
+											<div class="rating__body">
+												<div class="rating__active"></div>
+												<div class="rating__items">
+													<input type="radio" class="rating__item" value="1" name="rating-3">
+													<input type="radio" class="rating__item" value="2" name="rating-3">
+													<input type="radio" class="rating__item" value="3" name="rating-3">
+													<input type="radio" class="rating__item" value="4" name="rating-3">
+													<input type="radio" class="rating__item" value="5" name="rating-3">
+												</div>
+											</div>
+											<div class="rating__value">4.9</div>
+										</div>
 				<p class="card__text">Краткое описание товара в две строчки.  еще пару предложений</p>
 				<a href="#popup-order" class="card__button button button_red popup-link">Купить</a>
 		</article>
-		</div>
-	</div>
-	<div class="tabs__body">
-		<div class="products__grid">
+
 			<article class="products__card card">
-				<img class="card__image" src="img/Картинка.jpg" alt="Товар">
+				<div class="card__image-wrap">
+					<img class="card__image" data-src="img/Картинка.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Товар">
+			</div>
 				<span class="card__badge badge badge_orange">Новинка</span>
 				<h3 class="card__title">Название товара</h3>
+				<div class="rating rating_set card__rating">
+											<div class="rating__body">
+												<div class="rating__active"></div>
+												<div class="rating__items">
+													<input type="radio" class="rating__item" value="1" name="rating-4">
+													<input type="radio" class="rating__item" value="2" name="rating-4">
+													<input type="radio" class="rating__item" value="3" name="rating-4">
+													<input type="radio" class="rating__item" value="4" name="rating-4">
+													<input type="radio" class="rating__item" value="5" name="rating-4">
+												</div>
+											</div>
+											<div class="rating__value">4.7</div>
+										</div>
 				<p class="card__text">Краткое описание товара в две строчки</p>
 				<a href="#popup-order" class="card__button button popup-link">Купить</a>
 		</article>
 					</div>
 				</div>
-			</div>
-		</div>
-	</div>
-</section>
-					<!-- НОВЫЙ БЛОК: Спойлеры и аккордеон (FAQ) -->
-		<section class="faq">
-			<div class="faq__container container">
-				<h2 class="faq__title">Частые вопросы</h2>
-				<div data-spollers data-one-spoller class="faq__spollers spollers">
-					<div class="spollers__item">
-						<button tabindex="-1" type="button" data-spoller class="spollers__title">
-							Как оформить заказ на сайте?
-						</button>
-						<div class="spollers__body">
-							Выберите понравившийся товар в каталоге, нажмите кнопку «Купить» и заполните контактные данные во всплывающем окне. Менеджер свяжется с вами в течение 15 минут.
+		<!-- Вкладка 2: Хиты продаж -->
+		<div class="tabs__body">
+								<div class="products__grid">
+									<article class="products__card card">
+										<div class="card__image-wrap">
+											<img class="card__image" data-src="img/stvoly.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Товар">
+										</div>
+										<span class="card__badge badge">Хит продаж</span>
+										<h3 class="card__title">Название товара</h3>
+										<div class="rating rating_set card__rating">
+											<div class="rating__body">
+												<div class="rating__active"></div>
+												<div class="rating__items">
+													<input type="radio" class="rating__item" value="1" name="rating-5">
+													<input type="radio" class="rating__item" value="2" name="rating-5">
+													<input type="radio" class="rating__item" value="3" name="rating-5">
+													<input type="radio" class="rating__item" value="4" name="rating-5">
+													<input type="radio" class="rating__item" value="5" name="rating-5">
+												</div>
+											</div>
+											<div class="rating__value">4.8</div>
+										</div>
+										<p class="card__text">Краткое описание товара в две строчки. еще пару предложений</p>
+										<a href="#popup-order" class="card__button button button_red popup-link">Купить</a>
+									</article>
+								</div>
+							</div>
+							<!-- Вкладка 3: Новинки -->
+							<div class="tabs__body">
+								<div class="products__grid">
+									<article class="products__card card">
+										<div class="card__image-wrap">
+											<img class="card__image" data-src="img/Картинка.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Товар">
+										</div>
+										<span class="card__badge badge badge_orange">Новинка</span>
+										<h3 class="card__title">Название товара</h3>
+										<div class="rating rating_set card__rating">
+											<div class="rating__body">
+												<div class="rating__active"></div>
+												<div class="rating__items">
+													<input type="radio" class="rating__item" value="1" name="rating-6">
+													<input type="radio" class="rating__item" value="2" name="rating-6">
+													<input type="radio" class="rating__item" value="3" name="rating-6">
+													<input type="radio" class="rating__item" value="4" name="rating-6">
+													<input type="radio" class="rating__item" value="5" name="rating-6">
+												</div>
+											</div>
+											<div class="rating__value">4.5</div>
+										</div>
+										<p class="card__text">Краткое описание товара в две строчки</p>
+										<a href="#popup-order" class="card__button button popup-link">Купить</a>
+									</article>
+								</div>
+							</div>
+
 						</div>
 					</div>
-					<div class="spollers__item">
-						<button tabindex="-1" type="button" data-spoller class="spollers__title">
-							Какие способы доставки доступны?
-						</button>
-						<div class="spollers__body">
-							Мы доставляем заказы курьером по городу (бесплатно при заказе по акции), а также отправляем транспортными компаниями по всей стране.
+				</div>
+		</section>
+<!-- НОВЫЙ БЛОК: Спойлеры и аккордеон (FAQ) -->
+			<section id="faq" class="faq">
+				<div class="faq__container container">
+					<h2 class="faq__title title _anim-items _anim-no-hide">Частые вопросы</h2>
+					<div data-spollers data-one-spoller class="faq__spollers spollers">
+						<div class="spollers__item _anim-items _anim-no-hide">
+							<button tabindex="-1" type="button" data-spoller class="spollers__title">
+								Как оформить заказ на сайте?
+							</button>
+							<div class="spollers__body">
+								Выберите понравившийся товар в каталоге, нажмите кнопку «Купить» и заполните контактные данные во всплывающем окне. Менеджер свяжется с вами в течение 15 минут.
+							</div>
 						</div>
-					</div>
-						<div class="spollers__item">
+						<div class="spollers__item _anim-items _anim-no-hide">
+							<button tabindex="-1" type="button" data-spoller class="spollers__title">
+								Какие способы доставки доступны?
+							</button>
+							<div class="spollers__body">
+								Мы доставляем заказы курьером по городу (бесплатно при заказе по акции), а также отправляем транспортными компаниями по всей стране.
+							</div>
+						</div>
+						<div class="spollers__item _anim-items _anim-no-hide">
 							<button tabindex="-1" type="button" data-spoller class="spollers__title">
 								Есть ли гарантия на товары?
 							</button>
 							<div class="spollers__body">
 								Да, на весь ассортимент действует официальная гарантия производителя сроком от 12 месяцев. Вернуть или обменять товар надлежащего качества можно в течение 14 дней.
+							</div>
 						</div>
 					</div>
 				</div>
-			</div>
-		</section>
-	</main>
+			</section>
+		</main>
 
 	<footer class="footer">
 		<div class="footer__container container">
@@ -187,6 +298,7 @@
 		</div>
 		</div>
 	</footer>
+	<button type="button" class="scroll-top" aria-label="Наверх">&#8593;</button>
 </div>
 
 	<div id="popup-login" class="popup">
@@ -254,6 +366,7 @@
 		</div>
 	<!-- Скрипт Swiper -->
 	<script src="js/swiper-bundle.min.js"></script>
+	<script src="js/dynamic_adapt.js"></script>
 	<script src="js/script.js"></script>
 	</body>
 	</html>

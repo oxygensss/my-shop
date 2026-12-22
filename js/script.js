@@ -11,18 +11,76 @@ if (iconMenu) {
 	})
 }
 
-const menuLinks = document.querySelectorAll('.menu__link');
+const menuLinks = document.querySelectorAll('.menu__link[data-goto]');
 if (menuLinks.length > 0) {
 	menuLinks.forEach(menuLink => {
-		menuLink.addEventListener("click", function () {
-			if (iconMenu.classList.contains ('_active')) {
+		menuLink.addEventListener("click", onMenuLinkClick);
+		});
+	function onMenuLinkClick(e) {
+		const menuLink = e.target;
+		if(menuLink.dataset.goto && document.querySelector(menuLink.dataset.goto)) {
+			const gotoBlock = document.querySelector(menuLink.dataset.goto);
+			// Вычисляем положение блока с учётом высоты шапки
+			const headerHeight = document.querySelector('.header') ? document.querySelector('.header').offsetHeight : 0;
+			const gotoBlockValue = gotoBlock.getBoundingClientRect().top + pageYOffset - headerHeight;
+
+			if (iconMenu && iconMenu.classList.contains ('_active')) {
 				document.body.classList.remove('_lock');
 				iconMenu.classList.remove('_active');
 				menuBody.classList.remove('_active');
 			}
-		})
-	})
+			//Плавная прокрутка
+			window.scrollTo({
+				top: gotoBlockValue,
+				behavior: "smooth"
+			});
+			e.preventDefault();
+		}
+	}
 }
+// Кнопка «Наверх»
+const scrollTopBtn = document.querySelector('.scroll-top');
+if (scrollTopBtn) {
+	window.addEventListener('scroll', () => {
+		if (window.scrollY > 300) {
+			scrollTopBtn.classList.add('_visible');
+		} else {
+			scrollTopBtn.classList.remove('_visible');
+		}
+	});
+	scrollTopBtn.addEventListener('click', () => {
+		window.scrollTo({
+			top: 0,
+			behavior: 'smooth'
+		});
+	});
+}
+
+if (menuLinks.length > 0) {
+	window.addEventListener('scroll', highlightMenuOnScroll);
+	window.addEventListener('load', highlightMenuOnScroll);
+
+	function highlightMenuOnScroll() {
+		const headerHeight = document.querySelector('.header') ? document.querySelector('.header').offsetHeight : 0;
+		const scrollPosition = window.scrollY + headerHeight + 50;
+
+		menuLinks.forEach(menuLink => {
+			const selector = menuLink.dataset.goto;
+			const targetBlock = document.querySelector(selector);
+
+			if (targetBlock) {
+				const blockTop = targetBlock.offsetTop;
+				const blockBottom = blockTop + targetBlock.offsetHeight;
+
+				if (scrollPosition >= blockTop && scrollPosition < blockBottom) {
+					menuLinks.forEach(link => link.classList.remove('menu__link_active'));
+					menuLink.classList.add('menu__link_active');
+				}
+				}
+		});
+	}
+}
+
 //Попап-окна
 const popupLinks = document.querySelectorAll('.popup-link');
 const body = document.querySelector('body');
@@ -35,11 +93,15 @@ if (popupLinks.length > 0) {
 	for(let index = 0; index < popupLinks.length; index++) {
 		const popupLink = popupLinks[index];
 		popupLink.addEventListener("click", function (e) {
+			if (iconMenu && iconMenu.classList.contains('_active')) {
+				iconMenu.classList.remove('_active');
+				menuBody.classList.remove('_active');
+			}
 			const popupName = popupLink.getAttribute('href').replace('#', '');
 			const curentPopup = document.getElementById(popupName);
 			popupOpen(curentPopup);
 			e.preventDefault();
-		} )
+		});
 	}
 }
 
@@ -550,4 +612,133 @@ function setTabsAction(e) {
 		}
 		e.preventDefault();
 	}
+}
+// Звёздный рейтинг
+const ratings = document.querySelectorAll('.rating');
+if (ratings.length > 0) {
+	initRatings();
+}
+
+//Основная функция
+	function initRatings() {
+		let ratingActive, ratingValue;
+	//Пробегаемя по всем рейтингам на странице
+		for (let index = 0; index < ratings.length; index++) {
+			const rating = ratings[index];
+			initRating(rating);
+	}
+
+	//Инициализируем конкретный рейтинг
+		function initRating(rating) {
+			initRatingVars(rating);
+
+			setRatingActiveWidth();
+
+			if (rating.classList.contains('rating_set')) {
+				setRating(rating);
+		}
+	}
+	//Инициализация переменных
+	function initRatingVars(rating) {
+		ratingActive = rating.querySelector('.rating__active');
+		ratingValue = rating.querySelector('.rating__value');
+	}
+	//Изменяем ширину активных звёзд
+	function setRatingActiveWidth(index = ratingValue.innerHTML) {
+		const ratingActiveWidth = index / 0.05;
+		ratingActive.style.width = `${ratingActiveWidth}%`;
+	}
+	//Возможность указать оценку
+	function setRating(rating) {
+		const ratingItems = rating.querySelectorAll('.rating__item');
+		for (let index = 0; index < ratingItems.length; index++) {
+			const ratingItem = ratingItems[index];
+			ratingItem.addEventListener("mouseenter", function(e) {
+				initRatingVars(rating);
+				setRatingActiveWidth(ratingItem.value);
+			});
+			ratingItem.addEventListener("mouseleave", function(e) {
+				setRatingActiveWidth();
+			});
+			ratingItem.addEventListener("click", function(e) {
+				initRatingVars(rating);
+
+				if (rating.dataset.ajax) {
+					setRatingValue(ratingItem.value, rating);
+				} else {
+					ratingValue.innerHTML = index +1;
+					setRatingActiveWidth();
+				}
+			});
+		}
+	}
+}
+//Анимация при скролле
+const animItems = document.querySelectorAll('._anim-items');
+
+if (animItems.length > 0) {
+	window.addEventListener('scroll', animOnScroll);
+	function animOnScroll() {
+		for (let index = 0; index < animItems.length; index++) {
+			const animItem = animItems[index];
+			const animItemHeight = animItem.offsetHeight;
+			const animItemOffset = offset(animItem).top;
+			const animStart = 4;
+
+			let animItemPoint = window.innerHeight - animItemHeight / animStart;
+			if (animItemHeight > window.innerHeight) {
+				animItemPoint = window.innerHeight - window.innerHeight / animStart;
+			}
+
+			if ((pageYOffset > animItemOffset - animItemPoint) && pageYOffset < (animItemOffset + animItemHeight)) {
+				animItem.classList.add('_active');
+			} else {
+				if (!animItem.classList.contains('_anim-no-hide')) {
+					animItem.classList.remove('_active');
+				}
+			}
+		}
+	}
+	function offset(el) {
+		const rect = el.getBoundingClientRect(),
+			scrollLeft = window.pageXOffset || document.documentElement.scrollLeft,
+			scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+			return { top: rect.top + scrollTop, left: rect.left + scrollLeft};
+	}
+	setTimeout(() => {
+		animOnScroll();
+	}, 300);
+}
+//Ленивая загрузка изображений (Lazy Loading)
+const lazyImages = document.querySelectorAll('img[data-src]');
+const windowHeight = document.documentElement.clientHeight;
+
+if (lazyImages.length > 0) {
+	window.addEventListener('scroll', lazyScroll);
+	window.addEventListener('resize', lazyScrollCheck);
+	lazyScrollCheck();
+}
+function lazyScroll() {
+	if (document.querySelectorAll('img[data-src]').length > 0) {
+		lazyScrollCheck();
+	}
+}
+function lazyScrollCheck() {
+	lazyImages.forEach(img => {
+		if (img.dataset.src && img.offsetParent !== null) {
+			const imgPosition = img.getBoundingClientRect().top + pageYOffset - 100;
+			if (pageYOffset > imgPosition - windowHeight) {
+				img.src = img.dataset.src;
+				img.removeAttribute('data-src');
+
+				img.addEventListener('load', () => {
+					img.classList.add('_loaded');
+					const wrap = img.closest('.card__image-wrap');
+					if (wrap) {
+						wrap.classList.add('_loaded');
+					}
+				});
+			}
+		}
+	});
 }
