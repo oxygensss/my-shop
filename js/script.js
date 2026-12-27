@@ -99,9 +99,40 @@ if (popupLinks.length > 0) {
 			}
 			const popupName = popupLink.getAttribute('href').replace('#', '');
 			const curentPopup = document.getElementById(popupName);
+
+			if (popupName === 'popup-order') {
+				setOrderProduct(popupLink, curentPopup);
+			}
+
 			popupOpen(curentPopup);
 			e.preventDefault();
 		});
+	}
+}
+
+function setOrderProduct(triggerBtn, orderPopup) {
+	if (!orderPopup) return;
+
+	let productName = 'Товар по акции';
+	const parentCard = triggerBtn.closest('.card');
+	const parentSlide = triggerBtn.closest('.main-slider__slide');
+
+	if (parentCard) {
+		const titleEl = parentCard.querySelector('.card__title');
+		if (titleEl) productName = titleEl.textContent.trim();
+	} else if (parentSlide) {
+		const slideTitleEl = parentSlide.querySelector('.main-slider__title');
+		if (slideTitleEl) productName = slideTitleEl.textContent.trim();
+	}
+
+	const productNameSpan = orderPopup.querySelector('.popup__product-name');
+	const productHiddenInput = orderPopup.querySelector('.form__product-input');
+
+	if (productNameSpan) {
+		productNameSpan.textContent = productName;
+	}
+	if (productHiddenInput) {
+		productHiddenInput.value = productName;
 	}
 }
 
@@ -209,24 +240,78 @@ if (forms.length > 0) {
 	})
 }
 
-function formSend(e) {
+async function formSend(e) {
 			e.preventDefault();
 			const currentForm = e.target;
 			let error = formValidate(currentForm);
 
+			let formData = new FormData(currentForm)
+
 			if(error === 0) {
-				// Имитация успешной отправки (пока нет бэкенда / PHP)
-				alert('Форма успешно отправлена!')
-				currentForm.reset();
+				currentForm.classList.add('_sending')
 
-				// Закрываем попап, если форма находилась внутри него
-				const parentPopup = currentForm.closest('.popup');
-				if (parentPopup) {
-							popupClose(parentPopup);
+				let statusBox = currentForm.querySelector('.form__status');
+				if (!statusBox) {
+					statusBox = document.createElement('div');
+					statusBox.className = 'form__status';
+					currentForm.appendChild(statusBox);
 				}
-			}
-}
+				statusBox.className = 'form__status';
+				statusBox.textContent = '';
 
+				try {
+			// Для реального PHP-хостинга раскомментируй блок fetch ниже:
+			/*
+			let response = await fetch('sendmail.php', {
+				method: 'POST',
+				body: formData
+			});
+			if (!response.ok) {
+				throw new Error('Ошибка сервера: ' + response.status);
+			}
+			let result = await response.json();
+			*/
+
+			// Демо-имитация отправки для GitHub Pages (задержка 1 сек)}
+					await new Promise(resolve => setTimeout(resolve, 1000));
+
+					console.log('Данные формы собраны (FormData):');
+					for (let [key, value] of formData.entries()) {
+						console.log(`${key}: ${value}`);
+					}
+
+					statusBox.textContent = currentForm.id === 'form-order'
+					? 'Спасибо! заказ принят, менеджер свяжется с вами в течение 15 минут.'
+					: 'Вы успешно вошли в личный кабинет!';
+					statusBox.classList.add('_success');
+
+					currentForm.reset();
+					if (typeof resetCustomSelects === 'function') {
+						resetCustomSelects(currentForm);
+					}
+
+					// Через 2.5 секунды плавно закрываем попап и очищаем сообщение
+					setTimeout(() => {
+						const parentPopup = currentForm.closest('.popup');
+						if (parentPopup && typeof popupClose === 'function') {
+							popupClose(parentPopup);
+						}
+						statusBox.className = 'form__status';
+						statusBox.textContent = '';
+					}, 2500);
+			} catch (err) {
+						statusBox.textContent = 'Ошибка при отправке формы. Попробуйте позже.';
+						statusBox.classList.add('_error-msg');
+			} finally {
+				currentForm.classList.remove('_sending');
+			}
+		} else {
+			const firstError = currentForm.querySelector('._error');
+			if (firstError) {
+				firstError.focus();
+			}
+		}
+}
 function formValidate(form) {
 			let error = 0;
 			let formReq = form.querySelectorAll('._req');
@@ -603,16 +688,18 @@ function setTabsAction(e) {
 	const el = e.target;
 	if (el.closest('[data-tabs-title]')) {
 		const tabTitle = el.closest('[data-tabs-title]');
-		const tabsBlock = tabsTitle.closest('[data-tabs]');
-		if (!tabsTitle.classList.contains('_tab-active') && !tabsBlock.querySelector('._slide')) {
+		const tabsBlock = tabTitle.closest('[data-tabs]');
+		if (!tabTitle.classList.contains('_tab-active') && !tabsBlock.querySelector('._slide')) {
 			let tabActiveTitle = tabsBlock.querySelectorAll('[data-tabs-title]._tab-active');
 			tabActiveTitle.forEach(item => item.classList.remove('_tab-active'));
 			tabTitle.classList.add('_tab-active');
 			setTabsStatus(tabsBlock);
+			lazyScrollCheck();
 		}
 		e.preventDefault();
 	}
 }
+
 // Звёздный рейтинг
 const ratings = document.querySelectorAll('.rating');
 if (ratings.length > 0) {
@@ -741,4 +828,195 @@ function lazyScrollCheck() {
 			}
 		}
 	});
+}
+
+// Маска ввода телефона (+7 (___) ___-__-__)
+const phoneInputs = document.querySelectorAll('._phone');
+
+if (phoneInputs.length > 0) {
+	phoneInputs.forEach(input => {
+		input.addEventListener('input', onPhoneInput);
+		input.addEventListener('keydown', onPhoneKeyDown);
+	});
+}
+
+function onPhoneInput(e) {
+	const input = e.target;
+	let digits = input.value.replace(/\D/g, '');
+
+	if (!digits) {
+		input.value = '';
+		return;
+	}
+
+	if (['7', '8', '9'].includes(digits[0])) {
+		if (digits[0] === '9') digits = '7' + digits;
+		const firstSymbols = digits[0] === '8' ? '8' : '+7';
+		let formatted = firstSymbols + ' ';
+		if (digits.length > 1) {
+			formatted += '(' + digits.substring(1, 4);
+		}
+		if (digits.length >= 5) {
+			formatted += ') ' + digits.substring(4, 7);
+		}
+		if (digits.length >= 8) {
+			formatted += '-' + digits.substring(7, 9);
+		}
+		if (digits.length >= 10) {
+			formatted += '-' + digits.substring(9, 11);
+		}
+		input.value = formatted;
+	} else {
+		input.value = '+' + digits.substring(0, 15);
+	}
+}
+
+function onPhoneKeyDown(e) {
+	const input = e.target;
+	if (e.key === 'Backspace' && input.value.replace(/\D/g, '').length === 1) {
+		input.value = '';
+	}
+}
+
+// Кастомный выпадающий список (<select data-custom-select>)
+const customSelects = document.querySelectorAll('select[data-custom-select]');
+
+if (customSelects.length > 0) {
+	customSelects.forEach(select => initCustomSelect(select));
+
+	document.addEventListener('click', (e) => {
+		if (!e.target.closest('.select')) {
+			closeAllSelects();
+		}
+	});
+}
+
+function initCustomSelect(originalSelect) {
+	originalSelect.style.display = 'none';
+
+	const selectWrapper = document.createElement('div');
+	selectWrapper.className = 'select';
+
+	const selectItem = document.createElement('div');
+	selectItem.className = 'select__item';
+
+	const selectTitle = document.createElement('button');
+	selectTitle.type = 'button';
+	selectTitle.className = 'select__title';
+
+	const selectValue = document.createElement('span');
+	selectValue.className = 'select__value';
+	selectValue.textContent = originalSelect.options[originalSelect.selectedIndex].text;
+
+	const selectOptions = document.createElement('div');
+	selectOptions.className = 'select__options';
+
+	Array.from(originalSelect.options).forEach((option, index) => {
+		const optionBtn = document.createElement('button');
+		optionBtn.type = 'button';
+		optionBtn.className = 'select__option';
+		optionBtn.textContent = option.text;
+		optionBtn.dataset.value = option.value;
+
+		if (index === originalSelect.selectedIndex) {
+			optionBtn.classList.add('_selected');
+		}
+
+		optionBtn.addEventListener('click', () => {
+			originalSelect.value = option.value;
+			selectValue.textContent = option.text;
+
+			selectOptions.querySelectorAll('.select__option').forEach(btn => btn.classList.remove('_selected'));
+			optionBtn.classList.add('_selected');
+
+			selectWrapper.classList.remove('_select-open');
+		});
+
+		selectOptions.append(optionBtn);
+	});
+
+	selectTitle.addEventListener('click', () => {
+		const isOpen = selectWrapper.classList.contains('_select-open');
+		closeAllSelects();
+		if (!isOpen) {
+			selectWrapper.classList.add('_select-open');
+		}
+	});
+
+	selectTitle.append(selectValue);
+	selectItem.append(selectTitle, selectOptions);
+	selectWrapper.append(selectItem);
+	originalSelect.after(selectWrapper);
+}
+
+function closeAllSelects() {
+	document.querySelectorAll('.select._select-open').forEach(sel => {
+		sel.classList.remove('_select-open');
+	});
+}
+
+function resetCustomSelects(form) {
+	const selects = form.querySelectorAll('select[data-custom-select]');
+	selects.forEach(originalSelect => {
+		const selectWrapper = originalSelect.nextElementSibling;
+		if (selectWrapper && selectWrapper.classList.contains('select')) {
+			const defaultOption = originalSelect.options[originalSelect.selectedIndex];
+			const valueSpan = selectWrapper.querySelector('.select__value');
+			if (valueSpan && defaultOption) {
+				valueSpan.textContent = defaultOption.text;
+			}
+			const optionBtns = selectWrapper.querySelectorAll('.select__option');
+			optionBtns.forEach((btn, idx) => {
+				btn.classList.toggle('_selected', idx === originalSelect.selectedIndex);
+			});
+		}
+	});
+}
+
+// Анимация цифровых счётчиков при скролле (data-digits-counter)
+function digitsCountersInit(digitsCountersItems) {
+			let digitsCounters = digitsCountersItems ? digitsCountersItems : document.querySelectorAll('[data-digits-counter]');
+			if (digitsCounters.length > 0) {
+				digitsCounters.forEach(digitsCounter => {
+					digitsCountersAnimate(digitsCounter);
+				});
+			}
+}
+
+function digitsCountersAnimate(digitsCounter) {
+	let startTimestamp = null;
+	const duration = parseInt(digitsCounter.dataset.digitsCounterSpeed) ? parseInt(digitsCounter.dataset.digitsCounterSpeed) : 1000;
+	const startValue = parseInt(digitsCounter.innerHTML);
+	const startPosition = 0;
+
+	const step = (timestamp) => {
+		if (!startTimestamp) startTimestamp = timestamp;
+		const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+		digitsCounter.innerHTML = Math.floor(progress * (startPosition + startValue));
+		if (progress < 1) {
+			window.requestAnimationFrame(step);
+		}
+	};
+	window.requestAnimationFrame(step);
+}
+
+// Запуск счётчиков при появлении блока в области видимости
+const statsSection = document.querySelector('.stats');
+if (statsSection) {
+	const observer = new IntersectionObserver((entries, observer) => {
+		entries.forEach(entry => {
+			if (entry.isIntersecting) {
+				const targetElement = entry.target;
+				const digitsCountersItems = targetElement.querySelectorAll('[data-digits-counter]');
+				if (digitsCountersItems.length > 0) {
+					digitsCountersInit(digitsCountersItems);
+				}
+				//Отключаем наблюдение, чтобы анимация сработала один раз
+				observer.unobserve(targetElement);
+			}
+		});
+	},{
+		threshold: 0.3
+	});
+	observer.observe(statsSection);
 }
