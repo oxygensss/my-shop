@@ -1315,8 +1315,8 @@ body._lock {
   border: 1px solid #ccc;
   border-radius: 4px;
   margin: 0px 10px 0px 0px;
-  -webkit-transition: all 0.3s ease 0s;
-  transition: all 0.3s ease 0s;
+  -webkit-transition: all 0.3 ease 0s;
+  transition: all 0.3 ease 0s;
 }
 .checkbox__label::after {
   content: "";
