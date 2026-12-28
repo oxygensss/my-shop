@@ -96,6 +96,7 @@ if (popupLinks.length > 0) {
 			if (iconMenu && iconMenu.classList.contains('_active')) {
 				iconMenu.classList.remove('_active');
 				menuBody.classList.remove('_active');
+				body.classList.remove('_lock');
 			}
 			const popupName = popupLink.getAttribute('href').replace('#', '');
 			const curentPopup = document.getElementById(popupName);
@@ -1020,3 +1021,52 @@ if (statsSection) {
 	});
 	observer.observe(statsSection);
 }
+
+// =========================================================================
+	// 15. ПАРАЛЛАКС ОТ ДВИЖЕНИЯ МЫШИ (MOUSE PARALLAX)
+	// =========================================================================
+function initMouseParallax() {
+	const parallaxItems = document.querySelectorAll('[data-prlx-mouse]');
+	if (!parallaxItems.length) return;
+
+	parallaxItems.forEach(el => {
+		const parentWrapper = el.closest('.main-slider__slide') || el.parentElement;
+
+		const paramCx = Number(el.dataset.prlxCx) || 30;
+		const paramCy = Number(el.dataset.prlxCy) || 30;
+		const directionX = el.hasAttribute('data-prlx-dxr') ? -1 : 1;
+		const directionY = el.hasAttribute('data-prlx-dyr') ? -1 : 1;
+		const paramSpeed = Number(el.dataset.prlxSpeed) || 40;
+
+		let positionX = 0, positionY = 0;
+		let coordXprocent = 0, coordYprocent = 0;
+
+		function setMouseParallaxStyle() {
+			const distX = coordXprocent - positionX;
+			const distY = coordYprocent - positionY;
+
+			positionX = positionX + (distX * paramSpeed / 1000);
+			positionY = positionY + (distY * paramSpeed / 1000);
+
+			el.style.transform = `translate3d(${directionX * positionX / (paramCx / 10)}%, ${directionY * positionY / (paramCy / 10)}%, 0)`;
+
+			requestAnimationFrame(setMouseParallaxStyle);
+		}
+		setMouseParallaxStyle();
+
+		parentWrapper.addEventListener('mousemove', function (e) {
+			const rect = parentWrapper.getBoundingClientRect();
+			const coordX = e.clientX - rect.left - rect.width / 2;
+			const coordY = e.clientY - rect.top - rect.height / 2;
+
+			coordXprocent = (coordX / rect.width) * 100;
+			coordYprocent = (coordY / rect.height) * 100;
+		});
+
+		parentWrapper.addEventListener('mouseleave', function () {
+			coordXprocent = 0;
+			coordYprocent = 0;
+		});
+	});
+}
+initMouseParallax();
